@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)progpu.backend/0.1.0-preview.69/buildTransitive/ProGPU.Backend.targets" Condition="Exists('$(NuGetPackageRoot)progpu.backend/0.1.0-preview.69/buildTransitive/ProGPU.Backend.targets')" />
+    <Import Project="$(NuGetPackageRoot)progpu.backend.dawn/0.1.0-preview.69/buildTransitive/ProGPU.Backend.Dawn.targets" Condition="Exists('$(NuGetPackageRoot)progpu.backend.dawn/0.1.0-preview.69/buildTransitive/ProGPU.Backend.Dawn.targets')" />
+    <Import Project="$(NuGetPackageRoot)librewpf.transport/0.1.0-preview.69/buildTransitive/LibreWPF.Transport.targets" Condition="Exists('$(NuGetPackageRoot)librewpf.transport/0.1.0-preview.69/buildTransitive/LibreWPF.Transport.targets')" />
+  </ImportGroup>
+</Project>

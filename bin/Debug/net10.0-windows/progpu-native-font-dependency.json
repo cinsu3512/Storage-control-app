@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "rid": "linux-x64",
+  "pin": {
+    "schemaVersion": 1,
+    "version": "2.14.3",
+    "repository": "https://gitlab.freedesktop.org/freetype/freetype.git",
+    "tag": "VER-2-14-3",
+    "tagObject": "c740f0fda4274d6ffd2e5b64a25b06ef69803a07",
+    "commit": "0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+    "signerFingerprint": "58E0C111E39F5408C5D3EC76C1A60EACE707FDA5",
+    "author": "Werner Lemberg <wl@gnu.org>",
+    "keyUrl": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x58E0C111E39F5408C5D3EC76C1A60EACE707FDA5",
+    "license": "FTL",
+    "libraryKind": "static",
+    "optionalDependencies": "disabled"
+  },
+  "library": "libprogpu_native_freetype.a",
+  "sha256": "a13357d343abc09ee556b5c1cd5f50932b69fcffc6004ae57273acbd5b36423f",
+  "notices": [
+    {
+      "path": "LICENSE.TXT.txt",
+      "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+    },
+    {
+      "path": "NOTICE.txt",
+      "sha256": "a8b8cc952bfc5d2f462cd485ca20d90937524855c03f774b323a10cb504340ad"
+    },
+    {
+      "path": "docs__FTL.TXT.txt",
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+    },
+    {
+      "path": "docs__GPLv2.TXT.txt",
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18"
+    },
+    {
+      "path": "include__freetype__internal__fthash.h.txt",
+      "sha256": "babfa807f7b7a3d77b5cc25449b9216ba9de55a595bea7b744be5cda96b5b77f"
+    },
+    {
+      "path": "src__autofit__ft-hb-decls.h.txt",
+      "sha256": "64721f7b3d29b321c091b9ce968059d0754b08fa331e8c6eeba8f6e12b4347bb"
+    },
+    {
+      "path": "src__autofit__ft-hb-ft.c.txt",
+      "sha256": "3acc5f02921414572e1305ca34ed0a8edb4aeef9e63e99ff4fae2ccad5a4458d"
+    },
+    {
+      "path": "src__autofit__ft-hb-types.h.txt",
+      "sha256": "298ea7587c6f3d1448469169a85d44350cfd77f558fba7821abb5459c07f54ff"
+    },
+    {
+      "path": "src__autofit__hb-script-list.h.txt",
+      "sha256": "9abdf422cd0f28da4a3df7cb3d235bfe1e08c1c6063b80096c09f818cb818911"
+    },
+    {
+      "path": "src__base__fthash.c.txt",
+      "sha256": "983ba1bba7f5454ea5303b511fcd147c96d793b9a0661b3234c56a4678c606ef"
+    },
+    {
+      "path": "src__bdf__README.txt",
+      "sha256": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe"
+    },
+    {
+      "path": "src__gzip__zlib.h.txt",
+      "sha256": "4506def87bbb9339b9884dd15b5790478915210571a6547b633a569a2c78cad5"
+    },
+    {
+      "path": "src__pcf__README.txt",
+      "sha256": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b"
+    }
+  ]
+}

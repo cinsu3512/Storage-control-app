@@ -1,0 +1,2 @@
+Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved.
+FreeType 2.14.3 is consumed under the FreeType License (FTL); preserve the included original and contributed-component notices.
