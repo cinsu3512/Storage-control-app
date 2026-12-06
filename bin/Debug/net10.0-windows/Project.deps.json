@@ -1,12 +1,12 @@
 {
   "runtimeTarget": {
-    "name": ".NETCoreApp,Version=v10.0/arch-x64",
+    "name": ".NETCoreApp,Version=v10.0/linux-x64",
     "signature": ""
   },
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
-    ".NETCoreApp,Version=v10.0/arch-x64": {
+    ".NETCoreApp,Version=v10.0/linux-x64": {
       "Project/1.0.0": {
         "dependencies": {
           "LibreWPF.Interop": "0.1.0-preview.69",

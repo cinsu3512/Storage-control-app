@@ -1,7 +1,7 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
-    "net10.0-windows7.0": {
+    "net10.0-windows": {
       "LibreWPF.Interop/0.1.0-preview.69": {
         "type": "package",
         "compile": {
@@ -2310,7 +2310,7 @@
         }
       }
     },
-    "net10.0-windows7.0/arch-x64": {
+    "net10.0-windows/linux-x64": {
       "LibreWPF.Interop/0.1.0-preview.69": {
         "type": "package",
         "compile": {
@@ -4849,7 +4849,7 @@
     }
   },
   "projectFileDependencyGroups": {
-    "net10.0-windows7.0": [
+    "net10.0-windows": [
       "LibreWPF.Interop >= 0.1.0-preview.69",
       "LibreWPF.ProGPU >= 0.1.0-preview.69",
       "LibreWPF.Transport >= 0.1.0-preview.69",
@@ -4897,7 +4897,8 @@
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
-        "net10.0-windows7.0": {
+        "net10.0-windows": {
+          "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
           "projectReferences": {}
         }
@@ -4912,10 +4913,11 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
-      "net10.0-windows7.0": {
+      "net10.0-windows": {
+        "framework": "net10.0-windows7.0",
         "targetAlias": "net10.0-windows",
         "dependencies": {
           "LibreWPF.Interop": {
@@ -5034,7 +5036,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/home/stslipper/.local/share/dotnetup/dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -5312,7 +5314,7 @@
       }
     },
     "runtimes": {
-      "arch-x64": {
+      "linux-x64": {
         "#import": []
       }
     }

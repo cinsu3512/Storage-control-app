@@ -230,12 +230,10 @@
 /home/stslipper/Documents/Project/bin/Debug/net10.0-windows/libglfw.so.3
 /home/stslipper/Documents/Project/bin/Debug/net10.0-windows/webgpu_dawn.so
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project.csproj.AssemblyReference.cache
-/home/stslipper/Documents/Project/obj/Debug/net10.0-windows/MainWindow.g.cs
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/App.g.cs
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project_Content.g.cs
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project_MarkupCompile.cache
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project_MarkupCompile.lref
-/home/stslipper/Documents/Project/obj/Debug/net10.0-windows/MainWindow.baml
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project.g.resources
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project.GeneratedMSBuildEditorConfig.editorconfig
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project.AssemblyInfoInputs.cache
@@ -247,3 +245,6 @@
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project.pdb
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project.genruntimeconfig.cache
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/ref/Project.dll
+/home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Project.sourcelink.json
+/home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Views/MainWindow.g.cs
+/home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Views/MainWindow.baml

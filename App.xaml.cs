@@ -10,4 +10,3 @@ namespace Project;
 public partial class App : Application
 {
 }
-
