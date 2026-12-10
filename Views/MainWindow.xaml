@@ -4,9 +4,27 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Project"
+        xmlns:views="clr-namespace:Project.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="720" Width="1280">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Button.FontFamily" Value="Verdana"/>
+            <Setter Property="Button.Margin" Value="10"/>
+        </Style>
+    </Window.Resources>
     <Grid>
-            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ContentControl Name="Tab" Grid.Column="1" Content="{Binding CurrentTab}"/>
+            <StackPanel Grid.Column="0">
+                <Button Content="Товары" Command="{Binding ShowProductsCommand}"/>
+                <Button Content="Продажи" Command="{Binding ShowSalesCommand}"/>
+                <Button Content="Остатки" Command="{Binding ShowLeftoversCommand}"/>
+                <Button Content="Категории" Command="{Binding ShowCategoriesCommand}"/>
+                <Button Content="Статистика" Command="{Binding ShowStatisticsCommand}"/>
+            </StackPanel>
     </Grid>
 </Window>

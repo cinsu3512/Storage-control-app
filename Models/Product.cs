@@ -3,7 +3,7 @@ namespace Project.Models
 {
     public class Product : INotifyPropertyChanged
     {
-        public int Id { get; }
+        public int Id { get; set; }
         public string Name { get; set; } = "Undefined";
         public string Category { get; set; } = "Undefined";
         public decimal Price { get; set; } = 0;

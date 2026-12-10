@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <RestoreSuccess Condition=" '$(RestoreSuccess)' == '' ">True</RestoreSuccess>
+    <RestoreTool Condition=" '$(RestoreTool)' == '' ">NuGet</RestoreTool>
+    <ProjectAssetsFile Condition=" '$(ProjectAssetsFile)' == '' ">$(MSBuildThisFileDirectory)project.assets.json</ProjectAssetsFile>
+    <NuGetPackageRoot Condition=" '$(NuGetPackageRoot)' == '' ">/home/stslipper/.nuget/packages/</NuGetPackageRoot>
+    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">/home/stslipper/.nuget/packages/</NuGetPackageFolders>
+    <NuGetProjectStyle Condition=" '$(NuGetProjectStyle)' == '' ">PackageReference</NuGetProjectStyle>
+    <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">7.0.0</NuGetToolVersion>
+  </PropertyGroup>
+  <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <SourceRoot Include="/home/stslipper/.nuget/packages/" />
+  </ItemGroup>
+  <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <PkgSystem_Windows_Extensions Condition=" '$(PkgSystem_Windows_Extensions)' == '' ">/home/stslipper/.nuget/packages/system.windows.extensions/10.0.11</PkgSystem_Windows_Extensions>
+    <PkgSystem_Security_Permissions Condition=" '$(PkgSystem_Security_Permissions)' == '' ">/home/stslipper/.nuget/packages/system.security.permissions/10.0.11</PkgSystem_Security_Permissions>
+    <PkgSystem_Security_Cryptography_Xml Condition=" '$(PkgSystem_Security_Cryptography_Xml)' == '' ">/home/stslipper/.nuget/packages/system.security.cryptography.xml/10.0.13</PkgSystem_Security_Cryptography_Xml>
+    <PkgSystem_IO_Packaging Condition=" '$(PkgSystem_IO_Packaging)' == '' ">/home/stslipper/.nuget/packages/system.io.packaging/10.0.11</PkgSystem_IO_Packaging>
+    <PkgSystem_Formats_Nrbf Condition=" '$(PkgSystem_Formats_Nrbf)' == '' ">/home/stslipper/.nuget/packages/system.formats.nrbf/10.0.11</PkgSystem_Formats_Nrbf>
+    <PkgSystem_Configuration_ConfigurationManager Condition=" '$(PkgSystem_Configuration_ConfigurationManager)' == '' ">/home/stslipper/.nuget/packages/system.configuration.configurationmanager/10.0.11</PkgSystem_Configuration_ConfigurationManager>
+    <PkgLibreWPF_Transport Condition=" '$(PkgLibreWPF_Transport)' == '' ">/home/stslipper/.nuget/packages/librewpf.transport/0.1.0-preview.69</PkgLibreWPF_Transport>
+  </PropertyGroup>
+</Project>

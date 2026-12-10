@@ -12,6 +12,9 @@
   <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <SourceRoot Include="/home/stslipper/.nuget/packages/" />
   </ItemGroup>
+  <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)microsoft.entityframeworkcore/10.0.16/buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props" Condition="Exists('$(NuGetPackageRoot)microsoft.entityframeworkcore/10.0.16/buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props')" />
+  </ImportGroup>
   <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <PkgSystem_Windows_Extensions Condition=" '$(PkgSystem_Windows_Extensions)' == '' ">/home/stslipper/.nuget/packages/system.windows.extensions/10.0.11</PkgSystem_Windows_Extensions>
     <PkgSystem_Security_Permissions Condition=" '$(PkgSystem_Security_Permissions)' == '' ">/home/stslipper/.nuget/packages/system.security.permissions/10.0.11</PkgSystem_Security_Permissions>

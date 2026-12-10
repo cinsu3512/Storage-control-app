@@ -59,6 +59,10 @@
               "version": "[0.1.0-preview.69, )",
               "generatePathProperty": true
             },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[10.0.16, )"
+            },
             "OpenFontSharp": {
               "target": "Package",
               "version": "[1.0.0, )"
