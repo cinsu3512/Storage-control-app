@@ -3,6 +3,6 @@ namespace Project.Interfaces
 {
     public interface IDialogService
     {
-        Product? ShowAddProductDialog();
+        Product? ShowAddProductDialog(Product? product = null);
     }
 }

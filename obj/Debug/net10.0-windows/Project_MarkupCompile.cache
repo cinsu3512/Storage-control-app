@@ -1,5 +1,5 @@
 ﻿Project
-1.0.0.0
+
 
 winexe
 C#
@@ -12,9 +12,9 @@ TRACE;DEBUG;PROGPU_WPF_BOOTSTRAP_WPF;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;N
 /home/stslipper/Documents/Project/App.xaml
 7-139405543
 7-952919023
-24-1343565515
+241558888859
 240550439879
 Views/AddProductView.xaml;Views/CategoriesView.xaml;Views/LeftoversView.xaml;Views/MainWindow.xaml;Views/ProductsView.xaml;Views/SalesView.xaml;Views/StatisticsView.xaml;
 
-True
+False
 

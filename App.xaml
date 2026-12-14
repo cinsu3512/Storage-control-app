@@ -4,6 +4,9 @@
              xmlns:local="clr-namespace:Project"
              StartupUri="/Views/MainWindow.xaml">
     <Application.Resources>
-         
+         <Style x:Key="SelectAllTextBoxStyle" TargetType="{x:Type TextBox}">
+            <EventSetter Event="GotKeyboardFocus" Handler="TextBoxGotKeyboardFocus"/>
+            <EventSetter Event="PreviewMouseLeftButtonDown" Handler="TextBoxPreviewMouseLeftButtonDown"/>
+        </Style>
     </Application.Resources>
 </Application>

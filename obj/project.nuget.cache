@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "KmxjLg8pZ2k=",
+  "dgSpecHash": "zFQArpJpAJg=",
   "success": true,
-  "projectFilePath": "/home/stslipper/Documents/Project/Project.csproj",
+  "projectFilePath": "/home/stslipper/Documents/Project/Project_3wcockku_wpftmp.csproj",
   "expectedPackageFiles": [
     "/home/stslipper/.nuget/packages/librewpf.interop/0.1.0-preview.69/librewpf.interop.0.1.0-preview.69.nupkg.sha512",
     "/home/stslipper/.nuget/packages/librewpf.progpu/0.1.0-preview.69/librewpf.progpu.0.1.0-preview.69.nupkg.sha512",

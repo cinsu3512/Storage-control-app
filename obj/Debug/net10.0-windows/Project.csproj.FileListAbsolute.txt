@@ -278,3 +278,4 @@
 /home/stslipper/Documents/Project/bin/Debug/net10.0-windows/libe_sqlite3.so
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Views/AddProductView.baml
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Views/AddProductView.g.cs
+/home/stslipper/Documents/Project/obj/Debug/net10.0-windows/App.baml

@@ -3,8 +3,35 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DockPanel>
         <TextBlock Text="Товары" FontSize="24" Margin="16" DockPanel.Dock="Top"/>
-        <Button Content="Добавить товар" Command="{Binding AddProductCommand}" Width="120" Height="30" Margin="0,0,16,16" DockPanel.Dock="Bottom"
-            HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-        <ListBox ItemsSource="{Binding Products}" DisplayMemberPath="Name" Margin="16"/>
+        <Grid DockPanel.Dock="Bottom">
+            <Button 
+                Content="Добавить"
+                Command="{Binding AddProductCommand}"
+                Width="120" Height="30" Margin="0,0,288,16"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+            <Button 
+                Content="Редактировать"
+                Command="{Binding RedactProductCommand}"
+                Width="120" Height="30" Margin="0,0,152,16"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+            <Button Content="Удалить"
+                Command="{Binding DeleteProductCommand}"
+                Width="120" Height="30" Margin="0,0,16,16"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+        </Grid>
+        <DataGrid 
+            ItemsSource="{Binding Products}"
+            Margin="16"
+            SelectedItem="{Binding SelectedProduct}"
+            AutoGenerateColumns="False"
+            IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="2*"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="3*"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="2*"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="*"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding Amount}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </DockPanel>
 </UserControl>

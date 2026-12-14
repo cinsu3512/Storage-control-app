@@ -3,22 +3,32 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Title="Добавление товара" Height="650" Width="500"
              WindowStartupLocation="CenterOwner">
+<Window.Resources>
+    <Style TargetType="{x:Type TextBlock}">
+        <Setter Property="Margin" Value="0,0,0,5"/>
+    </Style>
+    <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource SelectAllTextBoxStyle}">
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+</Window.Resources>
 <Grid>
     <StackPanel Margin="20">
-        <TextBlock Text="Название:" Margin="0,0,0,5"/>
-        <TextBox Height="30" Margin="0,0,0,10"/>
+        <TextBlock Text="Название:"/>
+        <TextBox Text="{Binding ProductToAdd.Name}" Height="30"/>
 
-        <TextBlock Text="Описание:" Margin="0,0,0,5"/>
-        <TextBox Height="100" Margin="0,0,0,10"/>
+        <TextBlock Text="Описание:"/>
+        <TextBox Text="{Binding ProductToAdd.Description}" Height="100"/>
 
-        <TextBlock Text="Цена:" Margin="0,0,0,5"/>
-        <TextBox Height="30" Margin="0,0,0,10"/>
+        <TextBlock Text="Категория:"/>
+        <TextBox Text="{Binding ProductToAdd.Category}" Height="30"/>
 
-        <TextBlock Text="Количество:" Margin="0,0,0,5"/>
-        <TextBox Height="30" Margin="0,0,0,10"/>
+        <TextBlock Text="Цена:"/>
+        <TextBox Text="{Binding ProductToAdd.Price}" Height="30"/>
 
-        <Button Content="Сохранить" Width="100" Height="30" HorizontalAlignment="Right"
-            VerticalAlignment="Bottom"/>
+        <TextBlock Text="Количество:"/>
+        <TextBox Text="{Binding ProductToAdd.Amount}" Height="30"/>
+
+        <Button Content="Сохранить" Width="100" Height="30" HorizontalAlignment="Right" VerticalAlignment="Bottom" Command="{Binding SaveProduct}"/>
     </StackPanel>
 </Grid>
 </Window>

@@ -1,17 +1,19 @@
 using System.ComponentModel;
 using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using Project.Services.Command;
 using Project.Models;
-using Project.Views;
 using Project.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace Project.ViewModels
 {
     public class ProductsViewModel : INotifyPropertyChanged
     {
         ApplicationContext db = new ApplicationContext();
         IDialogService dialogService;
+
+        public Product? SelectedProduct { get; set; }
 
         private RelayCommand? addProductCommand;
         public RelayCommand AddProductCommand
@@ -20,9 +22,44 @@ namespace Project.ViewModels
             {
                 return addProductCommand ??
                     (addProductCommand = new RelayCommand(obj =>
-                    {
-                        dialogService.ShowAddProductDialog();
-                    }));
+                        {
+                            Product? result = dialogService.ShowAddProductDialog();
+                            if (result == null) return;
+                            db.Products.Add(result);
+                            db.SaveChanges();
+                        }));
+            }
+        }
+
+        private RelayCommand? redactProductCommand;
+        public RelayCommand RedactProductCommand
+        {
+            get
+            {
+                return redactProductCommand ??
+                    (redactProductCommand = new RelayCommand(obj =>
+                        {
+                            if (SelectedProduct == null) return;
+                            Product? result = dialogService.ShowAddProductDialog(SelectedProduct);
+                            if (result == null) return;
+                            SelectedProduct = result;
+                            db.SaveChanges();
+                        }));
+            }
+        }
+
+        private RelayCommand? deleteProductCommand;
+        public RelayCommand DeleteProductCommand
+        {
+            get
+            {
+                return deleteProductCommand ??
+                    (deleteProductCommand = new RelayCommand(obj =>
+                        {
+                            if (SelectedProduct == null) return;
+                            db.Products.Remove(SelectedProduct);
+                            db.SaveChanges();
+                        }));
             }
         }
 
@@ -32,8 +69,10 @@ namespace Project.ViewModels
         {
             this.dialogService = dialogService;
             db.Database.EnsureCreated();
+            db.Products.Load();
             Products = db.Products.Local.ToObservableCollection();
         }
+
         public event PropertyChangedEventHandler? PropertyChanged;
         public void OnPropertyChanged([CallerMemberName]string prop = "")
         {
