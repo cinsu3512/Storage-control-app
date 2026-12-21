@@ -1,7 +1,251 @@
 <UserControl x:Class="Project.Views.StatisticsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid>
-        <TextBlock Text="Статистика" FontSize="24" Margin="16"/>
+    <Grid Style="{StaticResource DefaultBackgroundStyle}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="24">
+                <Border Background="White"
+                        BorderBrush="#D9E1EA"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="16"
+                        Margin="0,0,0,16">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Дата с"
+                                       FontFamily="Calibri"
+                                       Foreground="#526078"
+                                       Margin="0,0,0,6"/>
+                            <DatePicker Width="150"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Дата по"
+                                       FontFamily="Calibri"
+                                       Foreground="#526078"
+                                       Margin="0,0,0,6"/>
+                            <DatePicker Width="150"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Категория"
+                                       FontFamily="Calibri"
+                                       Foreground="#526078"
+                                       Margin="0,0,0,6"/>
+                            <ComboBox Width="180" SelectedIndex="0">
+                                <ComboBoxItem Content="Все категории"/>
+                                <ComboBoxItem Content="Напитки"/>
+                                <ComboBoxItem Content="Бакалея"/>
+                                <ComboBoxItem Content="Сладости"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <Button Content="Применить"
+                                Style="{StaticResource DefaultButtonStyle}"
+                                VerticalAlignment="Bottom"/>
+                    </StackPanel>
+                </Border>
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0"
+                            Background="White"
+                            BorderBrush="#D9E1EA"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="18"
+                            Margin="0,0,12,0">
+                        <StackPanel>
+                            <TextBlock Text="Общая сумма продаж"
+                                       FontFamily="Calibri"
+                                       FontSize="14"
+                                       Foreground="#68758A"/>
+                            <TextBlock Text="1 650 руб."
+                                       FontFamily="Calibri"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       Foreground="#26364A"
+                                       Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Background="White"
+                            BorderBrush="#D9E1EA"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="18"
+                            Margin="0,0,12,0">
+                        <StackPanel>
+                            <TextBlock Text="Продано единиц"
+                                       FontFamily="Calibri"
+                                       FontSize="14"
+                                       Foreground="#68758A"/>
+                            <TextBlock Text="8"
+                                       FontFamily="Calibri"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       Foreground="#26364A"
+                                       Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2"
+                            Background="White"
+                            BorderBrush="#D9E1EA"
+                            BorderThickness="1"
+                            Padding="18"
+                            CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="Количество продаж"
+                                       FontFamily="Calibri"
+                                       FontSize="14"
+                                       Foreground="#68758A"/>
+                            <TextBlock Text="2"
+                                       FontFamily="Calibri"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       Foreground="#26364A"
+                                       Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Background="White"
+                        BorderBrush="#D9E1EA"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Наиболее продаваемые товары"
+                                   FontFamily="Calibri"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#26364A"
+                                   Margin="0,0,0,4"/>
+                        <ListBox
+                            HorizontalContentAlignment="Stretch"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                            IsHitTestVisible="False"
+                            Focusable="False"
+                            Margin="0,4,0,0">
+                            <ListBoxItem>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="№" FontFamily="Calibri" FontSize="14" FontWeight="SemiBold" Foreground="#526078" Margin="8"/>
+                                    </Border>
+                                    <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Товар" FontFamily="Calibri" FontSize="14" FontWeight="SemiBold" Foreground="#526078" Margin="8"/>
+                                    </Border>
+                                    <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Категория" FontFamily="Calibri" FontSize="14" FontWeight="SemiBold" Foreground="#526078" Margin="8"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="Продано" FontFamily="Calibri" FontSize="14" FontWeight="SemiBold" Foreground="#526078" Margin="8" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </ListBoxItem>
+                        </ListBox>
+                        <ListBox
+                            HorizontalContentAlignment="Stretch"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontFamily" Value="Calibri"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="TextWrapping" Value="NoWrap"/>
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                    <Setter Property="Margin" Value="8"/>
+                                </Style>
+                            </ListBox.Resources>
+                            <ListBoxItem>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="1"/>
+                                    </Border>
+                                    <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Сахар"/>
+                                    </Border>
+                                    <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Бакалея" Foreground="#526078"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="3 шт." HorizontalAlignment="Right"/>
+                                </Grid>
+                            </ListBoxItem>
+                            <ListBoxItem>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="2"/>
+                                    </Border>
+                                    <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Кофе молотый"/>
+                                    </Border>
+                                    <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Напитки" Foreground="#526078"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="2 шт." HorizontalAlignment="Right"/>
+                                </Grid>
+                            </ListBoxItem>
+                            <ListBoxItem>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="3"/>
+                                    </Border>
+                                    <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Печенье овсяное"/>
+                                    </Border>
+                                    <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Сладости" Foreground="#526078"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="2 шт." HorizontalAlignment="Right"/>
+                                </Grid>
+                            </ListBoxItem>
+                            <ListBoxItem>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="4"/>
+                                    </Border>
+                                    <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Чай черный"/>
+                                    </Border>
+                                    <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                        <TextBlock Text="Напитки" Foreground="#526078"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="1 шт." HorizontalAlignment="Right"/>
+                                </Grid>
+                            </ListBoxItem>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </UserControl>

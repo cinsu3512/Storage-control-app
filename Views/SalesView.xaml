@@ -1,7 +1,82 @@
 <UserControl x:Class="Project.Views.SalesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid>
-        <TextBlock Text="Продажи" FontSize="24" Margin="16"/>
-    </Grid>
+    <DockPanel>
+        <ListBox
+            ItemsSource="{Binding Titles}"
+            HorizontalContentAlignment="Stretch"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            DockPanel.Dock="Top"
+            IsHitTestVisible="False"
+            Focusable="False">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DataTemplate.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontFamily" Value="Calibri"/>
+                            <Setter Property="FontSize" Value="14"/>
+                            <Setter Property="TextWrapping" Value="NoWrap"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                            <Setter Property="Margin" Value="8"/>
+                        </Style>
+                    </DataTemplate.Resources>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                            <TextBlock Text="{Binding Id}"/>
+                        </Border>
+                        <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                            <TextBlock Text="{Binding Products}"/>
+                        </Border>
+                        <TextBlock Text="{Binding Price}" Grid.Column="2"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Right" DockPanel.Dock="Bottom">
+            <Button Content="Добавить" Command="{Binding AddProductCommand}" Margin="0,8,0,0" Style="{StaticResource DefaultButtonStyle}"/>
+            <Button Content="Редактировать" Command="{Binding RedactProductCommand}" Margin="16,8,16,0" Style="{StaticResource DefaultButtonStyle}"/>
+            <Button Content="Удалить" Command="{Binding DeleteProductCommand}" Margin="0,8,0,0" Style="{StaticResource DefaultButtonStyle}"/>
+        </StackPanel>
+        <ListBox
+            ItemsSource="{Binding Products}"
+            SelectedItem="{Binding SelectedProduct}"
+            HorizontalContentAlignment="Stretch"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            >
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DataTemplate.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontFamily" Value="Calibri"/>
+                            <Setter Property="FontSize" Value="14"/>
+                            <Setter Property="TextWrapping" Value="NoWrap"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                            <Setter Property="Margin" Value="8"/>
+                        </Style>
+                    </DataTemplate.Resources>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                            <TextBlock Text="{Binding Id}"/>
+                        </Border>
+                        <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                            <TextBlock Text="{Binding Products}"/>
+                        </Border>
+                        <TextBlock Text="{Binding Price}" Grid.Column="2"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
 </UserControl>

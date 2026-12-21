@@ -1,24 +1,33 @@
 <Window x:Class="Project.Views.AddProductView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Title="Добавление товара" Height="650" Width="500"
+             Title="Добавление товара" Height="550" Width="500"
              WindowStartupLocation="CenterOwner">
 <Window.Resources>
     <Style TargetType="{x:Type TextBlock}">
         <Setter Property="Margin" Value="0,0,0,5"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
+        <Setter Property="FontSize" Value="14"/>
     </Style>
     <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource SelectAllTextBoxStyle}">
         <Setter Property="Margin" Value="0,0,0,10"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
+        <Setter Property="FontSize" Value="14"/>
     </Style>
 </Window.Resources>
-<Grid>
+<Grid Style="{StaticResource DefaultBackgroundStyle}">
     <StackPanel Margin="20">
         <TextBlock Text="Название:"/>
         <TextBox Text="{Binding ProductToAdd.Name}" Height="30"/>
 
         <TextBlock Text="Описание:"/>
-        <TextBox Text="{Binding ProductToAdd.Description}" Height="100"/>
-
+        <TextBox
+            Text="{Binding ProductToAdd.Description}"
+            Height="100"
+            Padding="0"
+            TextWrapping="Wrap"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto"/>
         <TextBlock Text="Категория:"/>
         <TextBox Text="{Binding ProductToAdd.Category}" Height="30"/>
 
@@ -27,8 +36,7 @@
 
         <TextBlock Text="Количество:"/>
         <TextBox Text="{Binding ProductToAdd.Amount}" Height="30"/>
-
-        <Button Content="Сохранить" Width="100" Height="30" HorizontalAlignment="Right" VerticalAlignment="Bottom" Command="{Binding SaveProduct}"/>
     </StackPanel>
+    <Button Content="Сохранить" HorizontalAlignment="Right" VerticalAlignment="Bottom" Command="{Binding SaveProduct}" Margin="20" Style="{StaticResource DefaultButtonStyle}"/>
 </Grid>
 </Window>

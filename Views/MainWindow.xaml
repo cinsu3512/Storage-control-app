@@ -6,25 +6,98 @@
         xmlns:local="clr-namespace:Project"
         xmlns:views="clr-namespace:Project.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="720" Width="1280">
+        Title="Контроль склада" Height="720" Width="1280">
     <Window.Resources>
-        <Style TargetType="Button">
-            <Setter Property="Button.FontFamily" Value="Verdana"/>
-            <Setter Property="Button.Margin" Value="10"/>
+        <Style x:Key="SideButtonStyle" TargetType="Button">
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="{TemplateBinding Background}">
+                            <Border x:Name="GradientFill" Opacity="0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                        <GradientStop Color="#3F4963" Offset="0"/>
+                                        <GradientStop Color="#F6FBFC" Offset="1.7"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <ContentPresenter
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="GradientFill" Property="Opacity" Value="1"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="GradientFill" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </Window.Resources>
-    <Grid>
+    <Grid Style="{StaticResource DefaultBackgroundStyle}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Grid.Column="1" Margin="10">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="200"/>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="130"/>
             </Grid.ColumnDefinitions>
-            <ContentControl Name="Tab" Grid.Column="1" Content="{Binding CurrentTab}"/>
-            <StackPanel Grid.Column="0">
-                <Button Content="Товары" Command="{Binding ShowProductsCommand}"/>
-                <Button Content="Продажи" Command="{Binding ShowSalesCommand}"/>
-                <Button Content="Остатки" Command="{Binding ShowLeftoversCommand}"/>
-                <Button Content="Категории" Command="{Binding ShowCategoriesCommand}"/>
-                <Button Content="Статистика" Command="{Binding ShowStatisticsCommand}"/>
-            </StackPanel>
+            <TextBlock Text="{Binding CurrentTabName}"
+                       FontFamily="Calibri"
+                       FontSize="26"
+                       VerticalAlignment="Bottom"/>
+            <TextBox Grid.Column="1"
+                     Text="Поиск..."
+                     IsReadOnly="True"
+                     Height="40"
+                     VerticalAlignment="Bottom"
+                     Margin="0,0,12,0"
+                     VerticalContentAlignment="Center"
+                     FontFamily="Calibri"
+                     FontSize="14"
+                     Foreground="#68758A"
+                     BorderBrush="#D9E1EA"
+                     Padding="10,0"/>
+            <Button Grid.Column="2"
+                    Content="Фильтр"
+                    Style="{StaticResource DefaultButtonStyle}"
+                    VerticalAlignment="Bottom"/>
+        </Grid>
+        <ContentControl Grid.Row="1" Grid.Column="1" Content="{Binding CurrentTab}" Margin="0,0,10,10"/>
+        <StackPanel Grid.Row="1" Grid.Column="0">
+            <Border Height="1" Background="#404040"/>
+            <Button Content="Товары" Command="{Binding ShowProductsCommand}" Style="{StaticResource SideButtonStyle}"/>
+            <Border Height="1" Background="#404040"/>
+            <Button Content="Продажи" Command="{Binding ShowSalesCommand}" Style="{StaticResource SideButtonStyle}"/>
+            <Border Height="1" Background="#404040"/>
+            <Button Content="Остатки" Command="{Binding ShowLeftoversCommand}" Style="{StaticResource SideButtonStyle}"/>
+            <Border Height="1" Background="#404040"/>
+            <Button Content="Категории" Command="{Binding ShowCategoriesCommand}" Style="{StaticResource SideButtonStyle}"/>
+            <Border Height="1" Background="#404040"/>
+            <Button Content="Статистика" Command="{Binding ShowStatisticsCommand}" Style="{StaticResource SideButtonStyle}"/>
+            <Border Height="1" Background="#404040"/>
+        </StackPanel>
     </Grid>
 </Window>

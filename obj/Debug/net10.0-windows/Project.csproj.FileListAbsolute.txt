@@ -279,3 +279,4 @@
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Views/AddProductView.baml
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/Views/AddProductView.g.cs
 /home/stslipper/Documents/Project/obj/Debug/net10.0-windows/App.baml
+/home/stslipper/Documents/Project/bin/Debug/net10.0-windows/Project.runtimeconfig.dev.json

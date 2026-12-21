@@ -18,6 +18,17 @@ namespace Project.ViewModels
             }
         }
 
+        private string currentTabName = "Товары";
+        public string CurrentTabName
+        {
+            get { return currentTabName; }
+            set
+            {
+                currentTabName = value;
+                OnPropertyChanged("CurrentTabName");
+            }
+        }
+
         private RelayCommand? showProductsCommand;
         public RelayCommand ShowProductsCommand
         {
@@ -27,6 +38,7 @@ namespace Project.ViewModels
                   (showProductsCommand = new RelayCommand(obj =>
                   {
                         CurrentTab = new Views.ProductsView();
+                        CurrentTabName = "Товары";
                   }));
             }
         }
@@ -40,6 +52,7 @@ namespace Project.ViewModels
                   (showSalesCommand = new RelayCommand(obj =>
                   {
                         CurrentTab = new Views.SalesView();
+                        CurrentTabName = "Продажи";
                   }));
             }
         }
@@ -53,6 +66,7 @@ namespace Project.ViewModels
                   (showLeftoversCommand = new RelayCommand(obj =>
                   {
                         CurrentTab = new Views.LeftoversView();
+                        CurrentTabName = "Остатки";
                   }));
             }
         }
@@ -66,6 +80,7 @@ namespace Project.ViewModels
                   (showCategoriesCommand = new RelayCommand(obj =>
                   {
                         CurrentTab = new Views.CategoriesView();
+                        CurrentTabName = "Категории";
                   }));
             }
         }
@@ -79,6 +94,7 @@ namespace Project.ViewModels
                   (showStatisticsCommand = new RelayCommand(obj =>
                   {
                         CurrentTab = new Views.StatisticsView();
+                        CurrentTabName = "Статистика";
                   }));
             }
         }

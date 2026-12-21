@@ -8,6 +8,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Project.ViewModels
 {
+    public class ProductTitle
+    {
+        public string Name { get; set; } = "Название";
+        public string Description { get; set; } = "Описание";
+        public string Category { get; set; } = "Категория";
+        public string Price { get; set; } = "Цена";
+    }
+    
     public class ProductsViewModel : INotifyPropertyChanged
     {
         ApplicationContext db = new ApplicationContext();
@@ -64,6 +72,7 @@ namespace Project.ViewModels
         }
 
         public ObservableCollection<Product> Products { get; set; } = new ObservableCollection<Product>();
+        public ObservableCollection<ProductTitle> Titles { get; } = new() { new ProductTitle() };
 
         public ProductsViewModel(IDialogService dialogService)
         {

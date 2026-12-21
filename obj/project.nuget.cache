@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "zFQArpJpAJg=",
+  "dgSpecHash": "yYz08bleAYo=",
   "success": true,
-  "projectFilePath": "/home/stslipper/Documents/Project/Project_3wcockku_wpftmp.csproj",
+  "projectFilePath": "/home/stslipper/Documents/Project/Project.csproj",
   "expectedPackageFiles": [
     "/home/stslipper/.nuget/packages/librewpf.interop/0.1.0-preview.69/librewpf.interop.0.1.0-preview.69.nupkg.sha512",
     "/home/stslipper/.nuget/packages/librewpf.progpu/0.1.0-preview.69/librewpf.progpu.0.1.0-preview.69.nupkg.sha512",
@@ -65,7 +65,8 @@
     "/home/stslipper/.nuget/packages/system.security.permissions/10.0.11/system.security.permissions.10.0.11.nupkg.sha512",
     "/home/stslipper/.nuget/packages/system.windows.extensions/10.0.11/system.windows.extensions.10.0.11.nupkg.sha512",
     "/home/stslipper/.nuget/packages/ultz.native.glfw/3.4.0/ultz.native.glfw.3.4.0.nupkg.sha512",
-    "/home/stslipper/.nuget/packages/webgpusharp/0.5.5/webgpusharp.0.5.5.nupkg.sha512"
+    "/home/stslipper/.nuget/packages/webgpusharp/0.5.5/webgpusharp.0.5.5.nupkg.sha512",
+    "/home/stslipper/.nuget/packages/microsoft.netcore.app.host.linux-x64/10.0.16/microsoft.netcore.app.host.linux-x64.10.0.16.nupkg.sha512"
   ],
   "logs": []
 }
