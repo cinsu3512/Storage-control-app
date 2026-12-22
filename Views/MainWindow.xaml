@@ -54,50 +54,25 @@
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="70"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Grid.Column="1" Margin="10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="260"/>
-                <ColumnDefinition Width="130"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="{Binding CurrentTabName}"
-                       FontFamily="Calibri"
-                       FontSize="26"
-                       VerticalAlignment="Bottom"/>
-            <TextBox Grid.Column="1"
-                     Text="Поиск..."
-                     IsReadOnly="True"
-                     Height="40"
-                     VerticalAlignment="Bottom"
-                     Margin="0,0,12,0"
-                     VerticalContentAlignment="Center"
-                     FontFamily="Calibri"
-                     FontSize="14"
-                     Foreground="#68758A"
-                     BorderBrush="#D9E1EA"
-                     Padding="10,0"/>
-            <Button Grid.Column="2"
-                    Content="Фильтр"
-                    Style="{StaticResource DefaultButtonStyle}"
-                    VerticalAlignment="Bottom"/>
+        <ContentControl Grid.Column="1" Content="{Binding CurrentTab}" Margin="0,0,10,10"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="1">
+                <Border Height="1" Background="#404040"/>
+                <Button Content="Товары" Command="{Binding ShowProductsCommand}" Style="{StaticResource SideButtonStyle}"/>
+                <Border Height="1" Background="#404040"/>
+                <Button Content="Продажи" Command="{Binding ShowSalesCommand}" Style="{StaticResource SideButtonStyle}"/>
+                <Border Height="1" Background="#404040"/>
+                <Button Content="Остатки" Command="{Binding ShowLeftoversCommand}" Style="{StaticResource SideButtonStyle}"/>
+                <Border Height="1" Background="#404040"/>
+                <Button Content="Категории" Command="{Binding ShowCategoriesCommand}" Style="{StaticResource SideButtonStyle}"/>
+                <Border Height="1" Background="#404040"/>
+                <Button Content="Статистика" Command="{Binding ShowStatisticsCommand}" Style="{StaticResource SideButtonStyle}"/>
+                <Border Height="1" Background="#404040"/>
+            </StackPanel>
         </Grid>
-        <ContentControl Grid.Row="1" Grid.Column="1" Content="{Binding CurrentTab}" Margin="0,0,10,10"/>
-        <StackPanel Grid.Row="1" Grid.Column="0">
-            <Border Height="1" Background="#404040"/>
-            <Button Content="Товары" Command="{Binding ShowProductsCommand}" Style="{StaticResource SideButtonStyle}"/>
-            <Border Height="1" Background="#404040"/>
-            <Button Content="Продажи" Command="{Binding ShowSalesCommand}" Style="{StaticResource SideButtonStyle}"/>
-            <Border Height="1" Background="#404040"/>
-            <Button Content="Остатки" Command="{Binding ShowLeftoversCommand}" Style="{StaticResource SideButtonStyle}"/>
-            <Border Height="1" Background="#404040"/>
-            <Button Content="Категории" Command="{Binding ShowCategoriesCommand}" Style="{StaticResource SideButtonStyle}"/>
-            <Border Height="1" Background="#404040"/>
-            <Button Content="Статистика" Command="{Binding ShowStatisticsCommand}" Style="{StaticResource SideButtonStyle}"/>
-            <Border Height="1" Background="#404040"/>
-        </StackPanel>
     </Grid>
 </Window>

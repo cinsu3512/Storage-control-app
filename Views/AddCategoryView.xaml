@@ -1,0 +1,27 @@
+<Window x:Class="Project.Views.AddCategoryView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление категории" Height="220" Width="400"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource SelectAllTextBoxStyle}">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </Window.Resources>
+    <Grid Style="{StaticResource DefaultBackgroundStyle}">
+        <StackPanel Margin="20">
+            <TextBlock Text="Название:"/>
+            <TextBox Text="{Binding CategoryToAdd.Name}" Height="30"/>
+        </StackPanel>
+        <Button Content="Сохранить" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Command="{Binding SaveCategory}" Margin="20"
+                Style="{StaticResource DefaultButtonStyle}"/>
+    </Grid>
+</Window>

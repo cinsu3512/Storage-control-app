@@ -29,13 +29,16 @@
             HorizontalScrollBarVisibility="Disabled"
             VerticalScrollBarVisibility="Auto"/>
         <TextBlock Text="Категория:"/>
-        <TextBox Text="{Binding ProductToAdd.Category}" Height="30"/>
+        <ComboBox ItemsSource="{Binding Categories}"
+            DisplayMemberPath="Name"
+            SelectedValuePath="Id"
+            SelectedValue="{Binding ProductToAdd.CategoryId}" />
 
         <TextBlock Text="Цена:"/>
-        <TextBox Text="{Binding ProductToAdd.Price}" Height="30"/>
+        <TextBox Text="{Binding PriceInput}" Height="30"/>
 
         <TextBlock Text="Количество:"/>
-        <TextBox Text="{Binding ProductToAdd.Amount}" Height="30"/>
+        <TextBox Text="{Binding AmountInput}" Height="30"/>
     </StackPanel>
     <Button Content="Сохранить" HorizontalAlignment="Right" VerticalAlignment="Bottom" Command="{Binding SaveProduct}" Margin="20" Style="{StaticResource DefaultButtonStyle}"/>
 </Grid>

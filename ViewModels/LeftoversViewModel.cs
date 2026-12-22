@@ -1,5 +1,9 @@
 using System.ComponentModel;
 using System.Collections.ObjectModel;
+using System.Runtime.CompilerServices;
+using System.Windows.Data;
+using Microsoft.EntityFrameworkCore;
+using Project.Models;
 
 namespace Project.ViewModels
 {
@@ -12,24 +16,65 @@ namespace Project.ViewModels
     }
     public class LeftoversViewModel : INotifyPropertyChanged
     {
+        private readonly ApplicationContext db = new ApplicationContext();
+        private string searchText = "";
+        private int? amountLimit;
+
         public ObservableCollection<LeftoversTitle> Titles { get; } = new() { new LeftoversTitle() };
-        public ObservableCollection<LeftoverRow> Products { get; } = new()
+        public ObservableCollection<Product> Products { get; private set; } = new();
+        public Product? SelectedProduct { get; set; }
+        public ICollectionView FilteredProducts { get; private set; } = null!;
+
+        public string SearchText
         {
-            new LeftoverRow { Name = "Кофе молотый", Category = "Напитки", Price = 450, Amount = 18 },
-            new LeftoverRow { Name = "Чай черный", Category = "Напитки", Price = 320, Amount = 27 },
-            new LeftoverRow { Name = "Сахар", Category = "Бакалея", Price = 80, Amount = 42 },
-            new LeftoverRow { Name = "Печенье овсяное", Category = "Сладости", Price = 95, Amount = 56 }
-        };
-        public LeftoverRow? SelectedProduct { get; set; }
+            get => searchText;
+            set
+            {
+                if (searchText == value) return;
+                searchText = value;
+                OnPropertyChanged();
+                FilteredProducts.Refresh();
+            }
+        }
+
+        public int? AmountLimit
+        {
+            get => amountLimit;
+            set
+            {
+                if (amountLimit == value) return;
+                amountLimit = value;
+                OnPropertyChanged();
+                FilteredProducts.Refresh();
+            }
+        }
+
+        public LeftoversViewModel()
+        {
+            db.Database.EnsureCreated();
+            db.Products.Include(product => product.Category).Load();
+            Products = db.Products.Local.ToObservableCollection();
+            FilteredProducts = CollectionViewSource.GetDefaultView(Products);
+            FilteredProducts.Filter = MatchesProductFilter;
+            FilteredProducts.SortDescriptions.Add(
+                new SortDescription(nameof(Product.Amount), ListSortDirection.Ascending));
+        }
+
+        private bool MatchesProductFilter(object item)
+        {
+            if (item is not Product product) return false;
+
+            string query = SearchText.Trim();
+            bool matchesName = query.Length == 0
+                || product.Name.Contains(query, StringComparison.OrdinalIgnoreCase);
+            bool matchesAmount = AmountLimit == null || product.Amount < AmountLimit.Value;
+            return matchesName && matchesAmount;
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-    }
-
-    public class LeftoverRow
-    {
-        public string Name { get; set; } = "";
-        public string Category { get; set; } = "";
-        public int Price { get; set; }
-        public int Amount { get; set; }
+        public void OnPropertyChanged([CallerMemberName] string prop = "")
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
+        }
     }
 }

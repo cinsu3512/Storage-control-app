@@ -1,85 +1,123 @@
 <UserControl x:Class="Project.Views.LeftoversView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <DockPanel>
-        <ListBox
-            ItemsSource="{Binding Titles}"
-            HorizontalContentAlignment="Stretch"
-            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-            DockPanel.Dock="Top"
-            IsHitTestVisible="False"
-            Focusable="False">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <DataTemplate.Resources>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="FontFamily" Value="Calibri"/>
-                            <Setter Property="FontSize" Value="14"/>
-                            <Setter Property="TextWrapping" Value="NoWrap"/>
-                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                            <Setter Property="Margin" Value="8"/>
-                        </Style>
-                    </DataTemplate.Resources>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="180"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Остатки" FontFamily="Calibri" FontSize="26" Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
+            <TextBox Grid.Column="1"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     HorizontalAlignment="Right"
+                     VerticalAlignment="Bottom"
+                     Style="{StaticResource SelectAllTextBoxStyle}"
+                     Height="40" Width="290" Margin="0,0,0,10"
+                     FontFamily="Calibri" FontSize="18"
+                     VerticalContentAlignment="Center"/>
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,10">
+                <TextBlock Text="Меньше"
+                           FontFamily="Calibri"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"/>
+                <TextBox Text="{Binding AmountLimit, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource SelectAllTextBoxStyle}"
+                         Height="40" Width="90"
+                         FontFamily="Calibri" FontSize="18"
+                         VerticalContentAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+        <DockPanel Grid.Row="1">
+            <ListBox
+                ItemsSource="{Binding Titles}"
+                HorizontalContentAlignment="Stretch"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                DockPanel.Dock="Top"
+                IsHitTestVisible="False"
+                Focusable="False">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DataTemplate.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontFamily" Value="Calibri"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="TextWrapping" Value="NoWrap"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="Margin" Value="8"/>
+                            </Style>
+                        </DataTemplate.Resources>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
-                            <TextBlock Text="{Binding Name}"/>
-                        </Border>
-                        <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
-                            <TextBlock Text="{Binding Category}"/>
-                        </Border>
-                        <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
-                            <TextBlock Text="{Binding Price}"/>
-                        </Border>
-                        <TextBlock Text="{Binding Amount}" Grid.Column="3"/>
-                    </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-        <ListBox
-            ItemsSource="{Binding Products}"
-            SelectedItem="{Binding SelectedProduct}"
-            HorizontalContentAlignment="Stretch"
-            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-            >
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <DataTemplate.Resources>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="FontFamily" Value="Calibri"/>
-                            <Setter Property="FontSize" Value="14"/>
-                            <Setter Property="TextWrapping" Value="NoWrap"/>
-                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                            <Setter Property="Margin" Value="8"/>
-                        </Style>
-                    </DataTemplate.Resources>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                <TextBlock Text="{Binding Name}"/>
+                            </Border>
+                            <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                <TextBlock Text="{Binding Category}"/>
+                            </Border>
+                            <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                <TextBlock Text="{Binding Price}"/>
+                            </Border>
+                            <TextBlock Text="{Binding Amount}" Grid.Column="3"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <ListBox
+                ItemsSource="{Binding FilteredProducts}"
+                SelectedItem="{Binding SelectedProduct}"
+                HorizontalContentAlignment="Stretch"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DataTemplate.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontFamily" Value="Calibri"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="TextWrapping" Value="NoWrap"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="Margin" Value="8"/>
+                            </Style>
+                        </DataTemplate.Resources>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
-                            <TextBlock Text="{Binding Name}"/>
-                        </Border>
-                        <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
-                            <TextBlock Text="{Binding Category}"/>
-                        </Border>
-                        <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
-                            <TextBlock Text="{Binding Price}"/>
-                        </Border>
-                        <TextBlock Text="{Binding Amount}" Grid.Column="3"/>
-                    </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-    </DockPanel>
+                            <Border Grid.Column="0" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                <TextBlock Text="{Binding Name}"/>
+                            </Border>
+                            <Border Grid.Column="1" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                <TextBlock Text="{Binding Category.Name}"/>
+                            </Border>
+                            <Border Grid.Column="2" BorderBrush="#D3D3D3" BorderThickness="0,0,1,0">
+                                <TextBlock Text="{Binding Price}"/>
+                            </Border>
+                            <TextBlock Text="{Binding Amount}" Grid.Column="3"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </Grid>
 </UserControl>

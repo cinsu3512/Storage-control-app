@@ -1,54 +1,77 @@
 <UserControl x:Class="Project.Views.CategoriesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <DockPanel>
-        <ListBox
-            ItemsSource="{Binding Titles}"
-            HorizontalContentAlignment="Stretch"
-            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-            DockPanel.Dock="Top"
-            IsHitTestVisible="False"
-            Focusable="False">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <DataTemplate.Resources>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="FontFamily" Value="Calibri"/>
-                            <Setter Property="FontSize" Value="14"/>
-                            <Setter Property="TextWrapping" Value="NoWrap"/>
-                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                            <Setter Property="Margin" Value="8"/>
-                        </Style>
-                    </DataTemplate.Resources>
-                    <TextBlock Text="{Binding Name}"/>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Right" DockPanel.Dock="Bottom">
-            <Button Content="Добавить" Command="{Binding AddProductCommand}" Margin="0,8,0,0" Style="{StaticResource DefaultButtonStyle}"/>
-            <Button Content="Редактировать" Command="{Binding RedactProductCommand}" Margin="16,8,16,0" Style="{StaticResource DefaultButtonStyle}"/>
-            <Button Content="Удалить" Command="{Binding DeleteProductCommand}" Margin="0,8,0,0" Style="{StaticResource DefaultButtonStyle}"/>
-        </StackPanel>
-        <ListBox
-            ItemsSource="{Binding Products}"
-            SelectedItem="{Binding SelectedProduct}"
-            HorizontalContentAlignment="Stretch"
-            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-            >
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <DataTemplate.Resources>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="FontFamily" Value="Calibri"/>
-                            <Setter Property="FontSize" Value="14"/>
-                            <Setter Property="TextWrapping" Value="NoWrap"/>
-                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                            <Setter Property="Margin" Value="8"/>
-                        </Style>
-                    </DataTemplate.Resources>
-                    <TextBlock Text="{Binding Name}"/>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-    </DockPanel>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="300"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Категории" FontFamily="Calibri" FontSize="26" Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
+            <TextBox Grid.Column="1"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     ToolTip="Поиск по названию"
+                     HorizontalAlignment="Right"
+                     VerticalAlignment="Bottom"
+                     Style="{StaticResource SelectAllTextBoxStyle}"
+                     Height="40" Width="290" Margin="0,0,0,10"
+                     FontFamily="Calibri" FontSize="18"
+                     VerticalContentAlignment="Center"/>
+        </Grid>
+        <DockPanel Grid.Row="1">
+            <ListBox
+                ItemsSource="{Binding Titles}"
+                HorizontalContentAlignment="Stretch"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                DockPanel.Dock="Top"
+                IsHitTestVisible="False"
+                Focusable="False">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DataTemplate.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontFamily" Value="Calibri"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="TextWrapping" Value="NoWrap"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="Margin" Value="8"/>
+                            </Style>
+                        </DataTemplate.Resources>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Right" DockPanel.Dock="Bottom">
+                <Button Content="Добавить" Command="{Binding AddProductCommand}" Margin="0,8,0,0" Style="{StaticResource DefaultButtonStyle}"/>
+                <Button Content="Редактировать" Command="{Binding RedactProductCommand}" Margin="16,8,16,0" Style="{StaticResource DefaultButtonStyle}"/>
+                <Button Content="Удалить" Command="{Binding DeleteProductCommand}" Margin="0,8,0,0" Style="{StaticResource DefaultButtonStyle}"/>
+            </StackPanel>
+            <ListBox
+                ItemsSource="{Binding FilteredCategories}"
+                SelectedItem="{Binding SelectedCategory}"
+                HorizontalContentAlignment="Stretch"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DataTemplate.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontFamily" Value="Calibri"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="TextWrapping" Value="NoWrap"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="Margin" Value="8"/>
+                            </Style>
+                        </DataTemplate.Resources>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </Grid>
 </UserControl>
