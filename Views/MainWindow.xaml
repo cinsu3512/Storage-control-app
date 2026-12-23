@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Project"
         xmlns:views="clr-namespace:Project.Views"
         mc:Ignorable="d"
-        Title="Контроль склада" Height="720" Width="1280">
+        Title="Контроль склада" Height="720" Width="1280" MinHeight="720" MinWidth="1280">
     <Window.Resources>
         <Style x:Key="SideButtonStyle" TargetType="Button">
             <Setter Property="FontFamily" Value="Calibri"/>
